@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absenzy</title>
+    <title>AbsenZy — Absensi Siswa Digital</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -91,7 +91,7 @@
 
                     <div class="flex-1 min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">Absensi Siswa Digital</h1>
+                            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">AbsenZy</h1>
                             <span id="display-sekolah-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-theme-badge text-theme-primary transition-colors">SMPN 1 Nusantara</span>
                             <button type="button" onclick="openEditProfileModal()" class="text-slate-400 hover:text-theme-primary p-1 rounded-lg hover:bg-slate-100 transition" title="Edit Profil Guru & Sekolah">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
@@ -433,7 +433,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 mt-8">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p><strong>Absensi Siswa Digital (Multi-Kelas)</strong> — Cepat, Ringan & Siap Offline.</p>
+            <p><strong>AbsenZy</strong> — Absensi Siswa Digital Multi-Kelas, Ringan & Siap Offline.</p>
             <p class="flex items-center gap-1.5">
                 <span>Tema Seragam:</span>
                 <span class="font-bold text-[#B91C1C]">SD</span> •
@@ -1368,7 +1368,7 @@
             const total = activeCls.students.length;
             const pct = total > 0 ? Math.round((countH / total) * 100) : 0;
 
-            let text = `*LAPORAN KEHADIRAN SISWA*\n`;
+            let text = `*LAPORAN KEHADIRAN SISWA (AbsenZy)*\n`;
             text += `Sekolah : ${appState.profile.school}\n`;
             text += `Kelas   : ${activeCls.name}${activeCls.subject ? ` (${activeCls.subject})` : ''}\n`;
             text += `Tanggal : ${formattedDate}\n`;
@@ -1569,7 +1569,7 @@
                 rows.push(row.join(','));
             });
 
-            downloadCSV(rows.join('\n'), `Rekap_Absensi_${activeCls.name.replace(/\s+/g, '_')}_${monthPicker}.csv`);
+            downloadCSV(rows.join('\n'), `AbsenZy_Rekap_${activeCls.name.replace(/\s+/g, '_')}_${monthPicker}.csv`);
             showToast(`Rekap CSV ${activeCls.name} berhasil diunduh!`, 'success');
         }
 
@@ -1614,7 +1614,7 @@
                 return;
             }
 
-            downloadCSV(rows.join('\n'), `Rekap_Absensi_Semua_Kelas_${monthPicker}.csv`);
+            downloadCSV(rows.join('\n'), `AbsenZy_Rekap_Semua_Kelas_${monthPicker}.csv`);
             showToast(`Rekap CSV seluruh kelas (${totalExported} siswa) berhasil diunduh!`, 'success');
         }
 
@@ -1861,7 +1861,7 @@
             }
             const rows = ['NIS,Nama Lengkap,Jenis Kelamin'];
             activeCls.students.forEach(s => rows.push(`"${s.nis}","${s.name.replace(/"/g, '""')}",${s.gender}`));
-            downloadCSV(rows.join('\n'), `Data_Siswa_${activeCls.name.replace(/\s+/g, '_')}.csv`);
+            downloadCSV(rows.join('\n'), `AbsenZy_Siswa_${activeCls.name.replace(/\s+/g, '_')}.csv`);
             showToast(`Data siswa ${activeCls.name} diexport ke CSV!`, 'success');
         }
 
@@ -1901,7 +1901,7 @@
 
         function exportFullBackupJSON() {
             const payload = {
-                app: 'Absensi Siswa Digital Multi-Kelas',
+                app: 'AbsenZy — Absensi Siswa Digital Multi-Kelas',
                 exportedAt: new Date().toISOString(),
                 data: {
                     profile: appState.profile,
@@ -1914,12 +1914,12 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `Backup_Absensi_MultiKelas_${appState.currentDate}.json`;
+            link.download = `AbsenZy_Backup_${appState.currentDate}.json`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            showToast('File Backup JSON berhasil diunduh!', 'success');
+            showToast('File Backup JSON AbsenZy berhasil diunduh!', 'success');
         }
 
         function importFullBackupJSON(event) {
